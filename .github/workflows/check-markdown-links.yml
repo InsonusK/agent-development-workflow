@@ -1,0 +1,26 @@
+name: Check Markdown links
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check-markdown-links:
+    name: Validate Markdown links and sections
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate local Markdown links and section anchors
+        run: python3 .github/scripts/check_markdown_links.py
